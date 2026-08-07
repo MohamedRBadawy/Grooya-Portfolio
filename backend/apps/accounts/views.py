@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from urllib.parse import quote
 
 from django.conf import settings
@@ -60,9 +61,15 @@ def ensure_account_records(user: User) -> tuple[AccountProfile, Subscription]:
 
 
 def bootstrap_dev_demo_account() -> None:
-    """Create a local demo account so the dev environment stays usable."""
+    """Create a local demo account so the dev environment stays usable.
+
+    Requires BOTH DEBUG and an explicit opt-in env var so this can never
+    fire by accident in a real deployment, even if DEBUG is misconfigured.
+    """
 
     if not settings.DEBUG:
+        return
+    if os.environ.get('ENABLE_DEV_DEMO_ACCOUNT', 'false').lower() != 'true':
         return
 
     email = 'admin@Grooya.com'
