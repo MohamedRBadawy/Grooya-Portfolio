@@ -65,6 +65,10 @@ def bootstrap_dev_demo_account() -> None:
 
     Requires BOTH DEBUG and an explicit opt-in env var so this can never
     fire by accident in a real deployment, even if DEBUG is misconfigured.
+
+    The account's address and password are read from DEV_DEMO_ACCOUNT_EMAIL
+    and DEV_DEMO_ACCOUNT_PASSWORD. There is deliberately no default for
+    either: a fallback value here is a credential shipped in the repository.
     """
 
     if not settings.DEBUG:
@@ -72,13 +76,17 @@ def bootstrap_dev_demo_account() -> None:
     if os.environ.get('ENABLE_DEV_DEMO_ACCOUNT', 'false').lower() != 'true':
         return
 
-    email = 'admin@Grooya.com'
+    email = os.environ.get('DEV_DEMO_ACCOUNT_EMAIL', '').strip()
+    password = os.environ.get('DEV_DEMO_ACCOUNT_PASSWORD', '')
+    if not email or not password:
+        return
+
     user = User.objects.filter(email__iexact=email).first()
     if user is None:
         user = User.objects.create_user(
             username='grooya-admin',
             email=email,
-            password='Password123',
+            password=password,
             first_name='Grooya',
             last_name='Admin',
             is_staff=True,

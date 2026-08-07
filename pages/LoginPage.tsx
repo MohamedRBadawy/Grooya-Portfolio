@@ -24,8 +24,8 @@ const LoginPage: React.FC = () => {
     const [mode, setMode] = useState<'login' | 'register'>('login');
     const [name, setName] = useState('Grooya User');
     const [title, setTitle] = useState('Frontend Developer');
-    const [email, setEmail] = useState('admin@Grooya.com');
-    const [password, setPassword] = useState('Password123');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
